@@ -1,4 +1,4 @@
-import './style.css'
+import './reference.css'
 
 const navItems = [
   ['about', '01. About'],
@@ -7,16 +7,15 @@ const navItems = [
   ['skills', '04. Skills'],
   ['education', '05. Education'],
   ['interests', '06. Interests'],
-  ['gallery', '07. Gallery'],
-  ['contact', '08. Contact'],
+  ['contact', '07. Contact'],
 ]
 
 const app = document.querySelector<HTMLDivElement>('#app')!
 app.innerHTML = `
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="Bhagyashree Barde - back to top">BB</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-      <span class="sr-only">Toggle navigation</span><span aria-hidden="true">☰</span>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
     <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
       ${navItems.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}
@@ -25,20 +24,16 @@ app.innerHTML = `
 
   <main>
     <section class="hero-section" aria-labelledby="hero-title">
+      <figure class="hero-media">
+        <img src="/images/portrait-crop.jpg" alt="Bhagyashree Barde in a focused head-and-shoulders portrait" width="1850" height="1850" />
+      </figure>
       <div class="hero-copy">
         <p class="eyebrow">Hi, I am</p>
         <h1 id="hero-title">Bhagyashree<br />Barde</h1>
         <p class="hero-role">Associate III — Data Science</p>
         <p class="location">Pune, India</p>
         <blockquote>Learn steadily, work thoughtfully, and build with curiosity.</blockquote>
-        <div class="hero-actions">
-          <a class="primary-link" href="#projects">View Projects</a>
-          <a class="text-link" href="mailto:bhagyashree.b0112@gmail.com">Email me</a>
-        </div>
       </div>
-      <figure class="hero-media">
-        <img src="/images/portrait-crop.jpg" alt="Bhagyashree Barde in a focused head-and-shoulders portrait" width="1850" height="1850" />
-      </figure>
     </section>
 
     <section class="section" id="about" aria-labelledby="about-title">
@@ -105,15 +100,8 @@ app.innerHTML = `
       <div class="section-content interest-grid"><article><h3>Professional interests</h3><p>Generative AI, agentic systems, NLP, data storytelling, responsible intelligent automation</p></article><article><h3>Personal interests</h3><p>Continuous learning and exploring emerging AI ideas</p></article></div>
     </section>
 
-    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
-      <div class="section-heading"><span>07.</span><h2 id="gallery-title">Gallery</h2></div>
-      <div class="section-content gallery-grid">
-        <figure><img src="/images/portrait-crop.jpg" alt="Portrait of Bhagyashree Barde" loading="lazy" width="1850" height="1850" /><figcaption>Bhagyashree Barde</figcaption></figure>
-      </div>
-    </section>
-
     <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="section-heading"><span>08.</span><h2 id="contact-title">Contact Me</h2></div>
+      <div class="section-heading"><span>07.</span><h2 id="contact-title">Contact Me</h2></div>
       <div class="section-content contact-grid">
         <p class="lead">Let’s build thoughtful AI solutions and explore meaningful data problems.</p>
         <div class="contact-links"><a href="mailto:bhagyashree.b0112@gmail.com">Email</a><a href="mailto:bhagyashree.b0112@gmail.com">bhagyashree.b0112@gmail.com</a><a href="https://github.com/bhagyashreeb12" target="_blank" rel="noreferrer">GitHub</a><a href="https://ieeexplore.ieee.org/document/8250563" target="_blank" rel="noreferrer">Published research</a></div>
@@ -130,12 +118,14 @@ const nav = document.querySelector<HTMLElement>('#primary-nav')!
 menuToggle.addEventListener('click', () => {
   const open = menuToggle.getAttribute('aria-expanded') === 'true'
   menuToggle.setAttribute('aria-expanded', String(!open))
+  menuToggle.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu')
   nav.classList.toggle('open', !open)
 })
 
 nav.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
   link.addEventListener('click', () => {
     menuToggle.setAttribute('aria-expanded', 'false')
+    menuToggle.setAttribute('aria-label', 'Open navigation menu')
     nav.classList.remove('open')
   })
 })
